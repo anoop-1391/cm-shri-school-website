@@ -1,2 +1,5 @@
 flask
 gunicorn
+pymongo
+cloudinary
+dnspython
