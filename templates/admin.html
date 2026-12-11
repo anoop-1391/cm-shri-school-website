@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin CMS - {{ data.school.name }}</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans min-h-screen p-4 md:p-8">
+
+    {% if not logged_in %}
+    <div class="max-w-md mx-auto mt-20 bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl">
+        <div class="text-center mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Authorized Access Only</span>
+            <h1 class="text-2xl font-extrabold text-white mt-1">Admin Login</h1>
+            <p class="text-xs text-slate-400 mt-1">{{ data.school.name }}</p>
+        </div>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="bg-rose-950 border border-rose-500/40 text-rose-300 px-4 py-2.5 rounded-xl text-xs mb-4">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+        <form method="POST" action="/admin/login" class="space-y-4">
+            <div>
+                <label class="block text-xs uppercase text-slate-400 font-semibold mb-1.5">Enter Admin Password</label>
+                <input type="password" name="password" required autofocus placeholder="Enter your admin password" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white">
+            </div>
+            <button type="submit" class="w-full bg-amber-500 text-slate-950 font-bold py-3 rounded-xl hover:bg-amber-400">Login to Dashboard</button>
+        </form>
+        <div class="text-center mt-5">
+            <a href="/" class="text-xs text-slate-400 hover:text-white underline">← Back to School Website</a>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="max-w-6xl mx-auto space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-4 bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+            <div>
+                <h1 class="text-xl md:text-2xl font-extrabold text-white">A-to-Z Website Control Panel</h1>
+                <p class="text-xs text-emerald-400 mt-0.5">● Permanent Cloud Sync Active • Logged In</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">View Live Site ↗</a>
+                <a href="/admin/logout" class="bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 text-xs font-bold px-4 py-2.5 rounded-xl">Logout</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="bg-emerald-950 border border-emerald-500/40 text-emerald-300 px-4 py-3 rounded-xl text-sm">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+
+        <div class="flex flex-wrap gap-2">
+            {% set sections = [
+                ('school', '1. School Info & Footer'),
+                ('stats', '2. Home Highlights'),
+                ('principal', '3. Principal & Photo'),
+                ('notices', '4. Notices (PDF & Links)'),
+                ('achievements', '5. Toppers & Awards'),
+                ('academics', '6. Academics & Facilities'),
+                ('gallery', '7. Photo Gallery')
+            ] %}
+            {% for key, label in sections %}
+            <a href="?sec={{ key }}" class="px-4 py-2 rounded-xl text-xs font-bold {{ 'bg-amber-500 text-slate-950' if sec == key else 'bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800' }}">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if sec == 'school' %}
+        <form method="POST" action="/admin/save-school" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+            <h2 class="text-lg font-bold text-white">Edit General School Details, Vision, Mission &amp; Footer</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div><label class="text-xs text-slate-400">School Name</label><input type="text" name="name" value="{{ data.school.name }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">Subtitle / Department</label><input type="text" name="subtitle" value="{{ data.school.subtitle }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">Tagline / Motto</label><input type="text" name="tagline" value="{{ data.school.tagline }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">Category Badge</label><input type="text" name="category" value="{{ data.school.category }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">DoE School ID</label><input type="text" name="doe_id" value="{{ data.school.doe_id }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">CBSE Affiliation No.</label><input type="text" name="cbse_aff" value="{{ data.school.cbse_aff }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">Address</label><input type="text" name="address" value="{{ data.school.address }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">Office Phone</label><input type="text" name="phone" value="{{ data.school.phone }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+            </div>
+            <div><label class="text-xs text-slate-400">About School Overview</label><textarea name="about_text" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">{{ data.school.about_text }}</textarea></div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div><label class="text-xs text-slate-400">Vision Statement</label><textarea name="vision" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">{{ data.school.vision }}</textarea></div>
+                <div><label class="text-xs text-slate-400">Mission Statement</label><textarea name="mission" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">{{ data.school.mission }}</textarea></div>
+            </div>
+            <div><label class="text-xs text-slate-400">Footer Copyright Line</label><input type="text" name="footer_text" value="{{ data.school.footer_text }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+            <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400">Save All School Details</button>
+        </form>
+        {% elif sec == 'stats' %}
+        <form method="POST" action="/admin/save-stats" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+            <h2 class="text-lg font-bold text-white">Edit 4 Home Banner Highlight Cards</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                {% for st in data.stats %}
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl space-y-2">
+                    <div class="text-xs font-bold text-amber-400">Card #{{ loop.index }}</div>
+                    <input type="text" name="label_{{ loop.index0 }}" value="{{ st.label }}" placeholder="Top Label" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm text-white">
+                    <input type="text" name="value_{{ loop.index0 }}" value="{{ st.value }}" placeholder="Big Number/Text" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm text-white">
+                    <input type="text" name="sub_{{ loop.index0 }}" value="{{ st.sub }}" placeholder="Bottom Subtext" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm text-white">
+                </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400">Save Highlight Cards</button>
+        </form>
+
+        {% elif sec == 'principal' %}
+        <form method="POST" action="/admin/save-principal" enctype="multipart/form-data" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+            <h2 class="text-lg font-bold text-white">Edit Principal's Profile &amp; Welcome Message</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div><label class="text-xs text-slate-400">Principal Name</label><input type="text" name="name" value="{{ data.principal.name }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">Designation</label><input type="text" name="designation" value="{{ data.principal.designation }}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+            </div>
+            <div>
+                <label class="text-xs text-slate-400">Upload New Principal Photo (Optional)</label>
+                <input type="file" name="photo_file" accept="image/*" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-300 mt-1">
+            </div>
+            <div><label class="text-xs text-slate-400">Principal's Full Message</label><textarea name="message" rows="5" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">{{ data.principal.message }}</textarea></div>
+            <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400">Save Principal Details</button>
+        </form>
+
+        {% elif sec == 'notices' %}
+        <div class="grid lg:grid-cols-12 gap-6">
+            <form method="POST" action="/admin/add-notice" enctype="multipart/form-data" class="lg:col-span-5 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h2 class="text-lg font-bold text-white">Publish New Notice / Circular</h2>
+                <div><label class="text-xs text-slate-400">Category</label>
+                    <select name="tag" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">
+                        <option>Circular</option><option>Admissions</option><option>Exams</option><option>Academics</option><option>Events</option>
+                    </select>
+                </div>
+                <div><label class="text-xs text-slate-400">Headline *</label><input type="text" name="title" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <div><label class="text-xs text-slate-400">Description / Details (Optional)</label><textarea name="details" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></textarea></div>
+                <div><label class="text-xs text-slate-400">Attach Circular PDF / Document (Optional)</label><input type="file" name="pdf_file" accept=".pdf,.doc,.docx,image/*" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 mt-1"></div>
+                <div><label class="text-xs text-slate-400">Attach External Link URL (Optional)</label><input type="url" name="link_url" placeholder="https://..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
+                <button type="submit" class="w-full bg-amber-500 text-slate-950 font-bold py-2.5 rounded-xl hover:bg-amber-400">Publish Notice</button>
+            </form>
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h2 class="text-lg font-bold text-white">Manage Active Notices</h2>
+                {% for n in data.notices %}
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl flex justify-between items-start gap-4">
+                    <div>
+                        <span class="text-xs text-amber-400 font-bold">[{{ n.tag }}] {{ n.date }}</span>
+                        <div class="text-sm font-bold text-white mt-0.5">{{ n.title }}</div>
+                        <div class="text-xs text-slate-400 mt-1">{{ 'PDF Attached • ' if n.pdf_url else '' }}{{ 'Link Attached' if n.link_url else '' }}</div>
+                    </div>
+                    <a href="/admin/delete-notice/{{ loop.index0 }}" class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1.5 rounded-lg font-bold shrink-0">Delete</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% elif sec == 'achievements' %}
+        <div class="grid lg:grid-cols-12 gap-6">
+            <form method="POST" action="/admin/add-achievement" class="lg:col-span-5 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h2 class="text-lg font-bold text-white">Add Topper / Achievement</h2>
+                <input type="text" name="student" required placeholder="Student or Team Name" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                <input type="text" name="class_stream" required placeholder="Class & Stream (e.g. Class XII - Science)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                <input type="text" name="score" required placeholder="Percentage or Rank (e.g. 98.4%)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                <input type="text" name="title" required placeholder="Achievement Title" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                <input type="text" name="year" required placeholder="Session / Year (e.g. 2025-26)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                <button type="submit" class="w-full bg-sky-500 text-slate-950 font-bold py-2.5 rounded-xl hover:bg-sky-400">Add to Hall of Fame</button>
+            </form>
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h2 class="text-lg font-bold text-white">Manage Toppers &amp; Awards</h2>
+                {% for item in data.achievements %}
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl flex justify-between items-center gap-4">
+                    <div>
+                        <div class="text-sm font-bold text-white">{{ item.student }} — <span class="text-sky-400">{{ item.score }}</span></div>
+                        <div class="text-xs text-slate-400">{{ item.class_stream }} • {{ item.title }} ({{ item.year }})</div>
+                    </div>
+                    <a href="/admin/delete-achievement/{{ loop.index0 }}" class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1.5 rounded-lg font-bold">Delete</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% elif sec == 'academics' %}
+        <form method="POST" action="/admin/save-academics" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-6">
+            <h2 class="text-lg font-bold text-white">Edit Academic Wings &amp; Campus Facilities</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                {% for item in data.academics %}
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl space-y-2">
+                    <div class="text-xs font-bold text-sky-400">Academic Wing #{{ loop.index }}</div>
+                    <input type="text" name="wing_{{ loop.index0 }}" value="{{ item.wing }}" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm text-white">
+                    <input type="text" name="streams_{{ loop.index0 }}" value="{{ item.streams }}" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-xs text-amber-400">
+                    <textarea name="adesc_{{ loop.index0 }}" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-xs text-slate-300">{{ item.desc }}</textarea>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="grid md:grid-cols-2 gap-4 pt-4 border-t border-slate-800">
+                {% for fac in data.facilities %}
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl space-y-2">
+                    <div class="text-xs font-bold text-amber-400">Facility #{{ loop.index }}</div>
+                    <input type="text" name="ftitle_{{ loop.index0 }}" value="{{ fac.title }}" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm text-white">
+                    <textarea name="fdesc_{{ loop.index0 }}" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-xs text-slate-300">{{ fac.desc }}</textarea>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400">Save Academics &amp; Facilities</button>
+        </form>
+
+        {% elif sec == 'gallery' %}
+        <div class="grid lg:grid-cols-12 gap-6">
+            <form method="POST" action="/admin/add-photo" enctype="multipart/form-data" class="lg:col-span-5 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h2 class="text-lg font-bold text-white">Upload School Photo</h2>
+                <input type="text" name="title" required placeholder="Photo Caption / Title" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                <input type="text" name="category" required placeholder="Category (e.g. Events, Sports, Labs)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                <div>
+                    <label class="text-xs text-slate-400">Choose Image File *</label>
+                    <input type="file" name="photo_file" required accept="image/*" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 mt-1">
+                </div>
+                <button type="submit" class="w-full bg-amber-500 text-slate-950 font-bold py-2.5 rounded-xl hover:bg-amber-400">Upload to Gallery</button>
+            </form>
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                <h2 class="text-lg font-bold text-white mb-4">Manage Gallery Photos</h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    {% for photo in data.gallery %}
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+                        <img src="{{ photo.image_url }}" class="w-full h-36 object-cover">
+                        <div class="p-3 flex justify-between items-center">
+                            <span class="text-xs font-bold text-white truncate">{{ photo.title }}</span>
+                            <a href="/admin/delete-photo/{{ loop.index0 }}" class="text-xs text-rose-400 font-bold">Delete</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</body>
+</html>
