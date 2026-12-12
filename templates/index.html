@@ -42,7 +42,8 @@
                     ('notices', 'Notices & Circulars'),
                     ('achievements', 'Toppers & Awards'),
                     ('academics', 'Academics & Facilities'),
-                    ('gallery', 'Photo Gallery')
+                    ('gallery', 'Photo Gallery'),
+                ('directory', 'Directory')
                 ] %}
                 {% for key, label in tabs %}
                 <a href="?tab={{ key }}" class="px-3.5 py-2 rounded-lg transition {{ 'bg-amber-500 text-slate-950 font-bold' if active_tab == key else 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white' }}">
@@ -258,6 +259,43 @@
                 </div>
                 {% endfor %}
             </div>
+        </div>
+                {% elif active_tab == 'directory' %}
+        <div class="space-y-10">
+            <div>
+                <span class="text-xs font-bold uppercase text-amber-400">Governance &amp; Administration</span>
+                <h1 class="text-3xl font-bold text-white mt-1">Education &amp; School Leadership Directory</h1>
+                <p class="text-sm text-slate-400 mt-1">Ministry of Education (Govt. of India) • Directorate of Education (GNCT of Delhi) • District West-A • Zone-15</p>
+            </div>
+
+            {% set levels = [
+                'Union Ministry of Education (Govt. of India)',
+                'Government of NCT of Delhi & DoE (HQ)',
+                'Regional, District & School Administration'
+            ] %}
+
+            {% for lvl in levels %}
+            <div class="space-y-4">
+                <h2 class="text-lg font-bold text-amber-400 border-b border-slate-800 pb-2">{{ lvl }}</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {% for item in data.directory if item.level == lvl %}
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
+                        {% if item.photo_url %}
+                            <img src="{{ item.photo_url }}" alt="{{ item.name }}" class="w-14 h-14 rounded-xl object-cover border border-amber-500/40 shrink-0">
+                        {% else %}
+                            <div class="w-14 h-14 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-extrabold text-sm shrink-0">
+                                {{ loop.index }}
+                            </div>
+                        {% endif %}
+                        <div>
+                            <div class="text-xs text-sky-400 font-semibold leading-snug">{{ item.designation }}</div>
+                            <div class="text-base font-bold text-white mt-1">{{ item.name }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
         </div>
         {% endif %}
 
