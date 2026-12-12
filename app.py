@@ -160,18 +160,16 @@ DEFAULT_DATA = {
         {"level": "Regional, District & School Administration", "designation": "Deputy Director of Education (District West-A)", "name": "Sh. Shashi Kant Singh", "photo_url": ""},
         {"level": "Regional, District & School Administration", "designation": "Deputy Director of Education (Zone-15)", "name": "DDE Zone-15, DoE Delhi", "photo_url": ""},
         {"level": "Regional, District & School Administration", "designation": "Head of School / Vice Principal (CM SHRI Punjabi Bagh)", "name": "Sh. Rajesh Kumar", "photo_url": ""}
-    ]
-
-        }
-    ]
+       ]
 }
+
 def load_data():
     if db_collection is not None:
         doc = db_collection.find_one({"_id": "main_site"})
         if doc:
             doc.pop("_id", None)
             for k, v in DEFAULT_DATA.items():
-                if k not in doc:
+                if k not in doc or not doc[k]:
                     doc[k] = v
             return doc
         else:
