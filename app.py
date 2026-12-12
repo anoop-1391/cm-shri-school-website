@@ -173,9 +173,11 @@ def upload_to_cloud(file_obj, resource_type="auto"):
         return ""
     if CLOUDINARY_URL:
         try:
-            if file_obj.filename.lower().endswith(".pdf"):
-                resource_type = "raw"
-            res = cloudinary.uploader.upload(file_obj, resource_type=resource_type, folder="cm_shri_punjabi_bagh")
+                       if file_obj.filename.lower().endswith(".pdf"):
+                res = cloudinary.uploader.upload(file_obj, resource_type="raw", format="pdf", folder="cm_shri_punjabi_bagh")
+            else:
+                res = cloudinary.uploader.upload(file_obj, resource_type=resource_type, folder="cm_shri_punjabi_bagh")
+
             return res.get("secure_url", "")
         except Exception as e:
             print("Upload error:", e)
