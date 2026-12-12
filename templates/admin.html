@@ -63,7 +63,8 @@
                 ('notices', '4. Notices (PDF & Links)'),
                 ('achievements', '5. Toppers & Awards'),
                 ('academics', '6. Academics & Facilities'),
-                ('gallery', '7. Photo Gallery')
+                ('gallery', '7. Photo Gallery'),
+            ('directory', '8. Leadership Directory')
             ] %}
             {% for key, label in sections %}
             <a href="?sec={{ key }}" class="px-4 py-2 rounded-xl text-xs font-bold {{ 'bg-amber-500 text-slate-950' if sec == key else 'bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800' }}">
@@ -225,6 +226,57 @@
                             <span class="text-xs font-bold text-white truncate">{{ photo.title }}</span>
                             <a href="/admin/delete-photo/{{ loop.index0 }}" class="text-xs text-rose-400 font-bold">Delete</a>
                         </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+                {% elif sec == 'directory' %}
+        <div class="space-y-6">
+            <form method="POST" action="/admin/add-official" enctype="multipart/form-data" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+                <h2 class="text-lg font-bold text-white">Add Official to Leadership Directory</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs text-slate-400">Hierarchy Level</label>
+                        <select name="level" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">
+                            <option value="Union Ministry of Education (Govt. of India)">Union Ministry of Education (Govt. of India)</option>
+                            <option value="Government of NCT of Delhi & DoE (HQ)">Government of NCT of Delhi &amp; DoE (HQ)</option>
+                            <option value="Regional, District & School Administration">Regional, District &amp; School Administration</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Official Designation / Post</label>
+                        <input type="text" name="designation" required placeholder="e.g. Deputy Director of Education (Zone-15)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Full Name</label>
+                        <input type="text" name="name" required placeholder="e.g. Sh. Rajesh Kumar" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Upload Photo (Optional)</label>
+                        <input type="file" name="photo_file" accept="image/*" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-300 mt-1">
+                    </div>
+                </div>
+                <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400">Add to Directory</button>
+            </form>
+
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h3 class="text-base font-bold text-white">Current Officials ({{ data.directory|length }})</h3>
+                <div class="divide-y divide-slate-800">
+                    {% for item in data.directory %}
+                    <div class="py-3 flex flex-wrap justify-between items-center gap-3">
+                        <div class="flex items-center gap-3">
+                            {% if item.photo_url %}
+                                <img src="{{ item.photo_url }}" class="w-10 h-10 rounded-lg object-cover">
+                            {% endif %}
+                            <div>
+                                <div class="text-xs text-amber-400 font-semibold">{{ item.level }} • {{ item.designation }}</div>
+                                <div class="text-sm font-bold text-white">{{ item.name }}</div>
+                            </div>
+                        </div>
+                        <form method="POST" action="/admin/delete-official/{{ loop.index0 }}">
+                            <button type="submit" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 px-3 py-1.5 rounded-lg font-semibold">Delete</button>
+                        </form>
                     </div>
                     {% endfor %}
                 </div>
