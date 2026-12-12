@@ -233,7 +233,7 @@
             </div>
         </div>
 
-        {% elif active_tab == 'gallery' %}
+               {% elif active_tab == 'gallery' %}
         <div class="space-y-8">
             <div>
                 <span class="text-xs font-bold uppercase text-amber-400">Campus Life</span>
@@ -241,17 +241,26 @@
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {% for photo in data.gallery %}
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-                    <img src="{{ photo.image_url }}" alt="{{ photo.title }}" class="w-full h-56 object-cover">
-                    <div class="p-4 flex justify-between items-center">
-                        <h2 class="font-bold text-white text-sm">{{ photo.title }}</h2>
-                        <span class="text-xs bg-slate-800 text-amber-400 px-2.5 py-1 rounded">{{ photo.category }}</span>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <a href="{{ photo.image_url }}" target="_blank" title="Click to view full image">
+                        <img src="{{ photo.image_url }}" alt="{{ photo.title }}" class="w-full h-56 object-cover hover:opacity-90 transition">
+                    </a>
+                    <div class="p-4 space-y-3">
+                        <div class="flex justify-between items-center gap-2">
+                            <h2 class="font-bold text-white text-sm">{{ photo.title }}</h2>
+                            <span class="text-xs bg-slate-800 text-amber-400 px-2.5 py-1 rounded shrink-0">{{ photo.category }}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                            <a href="{{ photo.image_url }}" target="_blank" class="text-center bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg transition">View Full</a>
+                            <a href="{{ photo.image_url.replace('/upload/', '/upload/fl_attachment/') }}" download class="text-center bg-amber-500/15 border border-amber-500/30 hover:bg-amber-500/25 text-amber-400 text-xs font-bold py-2 rounded-lg transition">Download</a>
+                        </div>
                     </div>
                 </div>
                 {% endfor %}
             </div>
         </div>
         {% endif %}
+
     </main>
 
     <footer class="bg-slate-900 border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-400">
