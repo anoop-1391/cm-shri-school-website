@@ -134,11 +134,13 @@ DEFAULT_DATA = {
             "category": "Campus",
             "image_url": "https://unsplash.com"
         },
-        {
+                {
             "title": "Science & Innovation Lab",
             "category": "Labs",
-            "image_url": "https://unsplash.com",
-                "directory": [
+            "image_url": "https://unsplash.com"
+        }
+    ],
+    "directory": [
         {"level": "Union Ministry of Education (Govt. of India)", "designation": "Hon'ble Prime Minister of India", "name": "Shri Narendra Modi", "photo_url": ""},
         {"level": "Union Ministry of Education (Govt. of India)", "designation": "Hon'ble Union Minister of Education", "name": "Shri Pralhad Joshi", "photo_url": ""},
         {"level": "Union Ministry of Education (Govt. of India)", "designation": "Hon'ble Minister of State for Education", "name": "Dr. Sukanta Majumdar", "photo_url": ""},
