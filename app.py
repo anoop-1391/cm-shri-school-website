@@ -137,7 +137,31 @@ DEFAULT_DATA = {
         {
             "title": "Science & Innovation Lab",
             "category": "Labs",
-            "image_url": "https://unsplash.com"
+            "image_url": "https://unsplash.com",
+                "directory": [
+        {"level": "Union Ministry of Education (Govt. of India)", "designation": "Hon'ble Prime Minister of India", "name": "Shri Narendra Modi", "photo_url": ""},
+        {"level": "Union Ministry of Education (Govt. of India)", "designation": "Hon'ble Union Minister of Education", "name": "Shri Pralhad Joshi", "photo_url": ""},
+        {"level": "Union Ministry of Education (Govt. of India)", "designation": "Hon'ble Minister of State for Education", "name": "Dr. Sukanta Majumdar", "photo_url": ""},
+        {"level": "Union Ministry of Education (Govt. of India)", "designation": "Hon'ble Minister of State for Education", "name": "Shri Jayant Chaudhary", "photo_url": ""},
+        {"level": "Union Ministry of Education (Govt. of India)", "designation": "Secretary, Dept. of School Education & Literacy (DoSEL)", "name": "Shri T. K. Anil Kumar, IAS", "photo_url": ""},
+        {"level": "Union Ministry of Education (Govt. of India)", "designation": "Secretary, Dept. of Higher Education (DoHE)", "name": "Smt. Deepti Gaur Mukerjee, IAS", "photo_url": ""},
+        {"level": "Union Ministry of Education (Govt. of India)", "designation": "Additional Secretary, Dept. of School Education & Literacy", "name": "Smt. Archana Sharma Awasthi, IAS", "photo_url": ""},
+        {"level": "Union Ministry of Education (Govt. of India)", "designation": "Joint Secretary, Dept. of School Education & Literacy", "name": "Smt. Amarpreet Duggal", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "Hon'ble Lieutenant Governor of Delhi", "name": "Shri Taranjit Singh Sandhu", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "Hon'ble Chief Minister of Delhi", "name": "Smt. Rekha Gupta", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "Hon'ble Minister of Education, GNCT of Delhi", "name": "Shri Ashish Sood", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "Principal Secretary / Secretary (Education), Delhi", "name": "Dr. Dilraj Kaur, IAS", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "Director of Education (DoE), GNCT of Delhi", "name": "Ms. Ankita Anand, IAS", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "State Project Director (Samagra Shiksha, Delhi)", "name": "Ms. Patil Pranjal Lahensingh, IAS", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "Additional Director of Education (School / Admin)", "name": "Sh. Nitin Kumar Jindal", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "CEO, Delhi Board of School Education (DBSE)", "name": "Sh. Krapa Shankar Upadhyay", "photo_url": ""},
+        {"level": "Government of NCT of Delhi & DoE (HQ)", "designation": "DDE (CM SHRI / SoSE / DBSE)", "name": "Sh. Mohd. Shariq", "photo_url": ""},
+        {"level": "Regional, District & School Administration", "designation": "Regional Director of Education (Region West)", "name": "Smt. Harsh Arya", "photo_url": ""},
+        {"level": "Regional, District & School Administration", "designation": "Deputy Director of Education (District West-A)", "name": "Sh. Shashi Kant Singh", "photo_url": ""},
+        {"level": "Regional, District & School Administration", "designation": "Deputy Director of Education (Zone-15)", "name": "DDE Zone-15, DoE Delhi", "photo_url": ""},
+        {"level": "Regional, District & School Administration", "designation": "Head of School / Vice Principal (CM SHRI Punjabi Bagh)", "name": "Sh. Rajesh Kumar", "photo_url": ""}
+    ]
+
         }
     ]
 }
@@ -353,6 +377,35 @@ def delete_photo(idx):
             save_data(data)
             flash("Photo removed.")
     return redirect(url_for("admin", sec="gallery"))
+@app.route("/admin/add-official", methods=["POST"])
+def add_official():
+    if not is_logged_in():
+        return redirect(url_for("admin"))
+    data = load_data()
+    if "directory" not in data:
+        data["directory"] = []
+    photo_url = upload_to_cloud(request.files.get("photo_file"), resource_type="image") or request.form.get("photo_url", "").strip()
+    data["directory"].append({
+        "level": request.form.get("level", "").strip(),
+        "designation": request.form.get("designation", "").strip(),
+        "name": request.form.get("name", "").strip(),
+        "photo_url": photo_url
+    })
+    save_data(data)
+    flash("Official added to directory!")
+    return redirect(url_for("admin", sec="directory"))
+
+
+@app.route("/admin/delete-official/<int:idx>", methods=["POST"])
+def delete_official(idx):
+    if not is_logged_in():
+        return redirect(url_for("admin"))
+    data = load_data()
+    if 0 <= idx < len(data.get("directory", [])):
+        data["directory"].pop(idx)
+        save_data(data)
+        flash("Official removed from directory!")
+    return redirect(url_for("admin", sec="directory"))
 
 if __name__ == "__main__":
     app.run(debug=True)
