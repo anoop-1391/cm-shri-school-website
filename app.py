@@ -405,6 +405,21 @@ def delete_official(idx):
         save_data(data)
         flash("Official removed from directory!")
     return redirect(url_for("admin", sec="directory"))
-
+@app.route("/admin/edit-official/<int:idx>", methods=["POST"])
+def edit_official(idx):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin"))
+    data = load_data()
+    if 0 <= idx < len(data.get("directory", [])):
+        photo_url = upload_to_cloud(request.files.get("photo_file"), resource_type="image") or data["directory"][idx].get("photo_url", "")
+        data["directory"][idx] = {
+            "level": request.form.get("level", "").strip(),
+            "designation": request.form.get("designation", "").strip(),
+            "name": request.form.get("name", "").strip(),
+            "photo_url": photo_url
+        }
+        save_data(data)
+        flash("Official updated!")
+    return redirect(url_for("admin", sec="directory"))
 if __name__ == "__main__":
     app.run(debug=True)
