@@ -379,7 +379,7 @@ def delete_photo(idx):
     return redirect(url_for("admin", sec="gallery"))
 @app.route("/admin/add-official", methods=["POST"])
 def add_official():
-    if not is_logged_in():
+    if not session.get("admin_logged_in"):
         return redirect(url_for("admin"))
     data = load_data()
     if "directory" not in data:
@@ -395,10 +395,9 @@ def add_official():
     flash("Official added to directory!")
     return redirect(url_for("admin", sec="directory"))
 
-
 @app.route("/admin/delete-official/<int:idx>", methods=["POST"])
 def delete_official(idx):
-    if not is_logged_in():
+    if not session.get("admin_logged_in"):
         return redirect(url_for("admin"))
     data = load_data()
     if 0 <= idx < len(data.get("directory", [])):
