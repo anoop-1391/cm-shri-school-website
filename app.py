@@ -421,7 +421,8 @@ def edit_official(idx):
         save_data(data)
         flash("Official updated!")
     return redirect(url_for("admin", sec="directory"))
-   @app.route("/admin/edit-stat/<int:idx>", methods=["POST"])
+    
+    @app.route("/admin/edit-stat/<int:idx>", methods=["POST"])
 def edit_stat(idx):
     if not session.get("admin_logged_in"):
         return redirect(url_for("admin"))
