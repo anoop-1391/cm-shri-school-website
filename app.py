@@ -421,7 +421,7 @@ def edit_official(idx):
         save_data(data)
         flash("Official updated!")
     return redirect(url_for("admin", sec="directory"))
-    @app.route("/admin/edit-stat/<int:idx>", methods=["POST"])
+   @app.route("/admin/edit-stat/<int:idx>", methods=["POST"])
 def edit_stat(idx):
     if not session.get("admin_logged_in"):
         return redirect(url_for("admin"))
@@ -471,7 +471,6 @@ def edit_achievement(idx):
         flash("Achievement updated!")
     return redirect(url_for("admin", sec="achievements"))
 
-
 @app.route("/admin/edit-academic/<int:idx>", methods=["POST"])
 def edit_academic(idx):
     if not session.get("admin_logged_in"):
@@ -502,5 +501,6 @@ def edit_photo(idx):
         save_data(data)
         flash("Photo updated!")
     return redirect(url_for("admin", sec="gallery"))
+
 if __name__ == "__main__":
     app.run(debug=True)
