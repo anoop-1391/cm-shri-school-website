@@ -420,9 +420,9 @@ def edit_official(idx):
         }
         save_data(data)
         flash("Official updated!")
-    return redirect(url_for("admin", sec="directory"))
-    
-    @app.route("/admin/edit-stat/<int:idx>", methods=["POST"])
+        return redirect(url_for("admin", sec="directory"))
+
+@app.route("/admin/edit-stat/<int:idx>", methods=["POST"])
 def edit_stat(idx):
     if not session.get("admin_logged_in"):
         return redirect(url_for("admin"))
@@ -436,6 +436,7 @@ def edit_stat(idx):
         save_data(data)
         flash("Highlight updated!")
     return redirect(url_for("admin", sec="stats"))
+
 
 @app.route("/admin/edit-notice/<int:idx>", methods=["POST"])
 def edit_notice(idx):
