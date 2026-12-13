@@ -125,56 +125,75 @@
             <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400">Save Principal Details</button>
         </form>
 
-        {% elif sec == 'notices' %}
-        <div class="grid lg:grid-cols-12 gap-6">
-            <form method="POST" action="/admin/add-notice" enctype="multipart/form-data" class="lg:col-span-5 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                {% elif sec == 'notices' %}
+        <div class="space-y-6">
+            <form method="POST" action="/admin/add-notice" enctype="multipart/form-data" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
                 <h2 class="text-lg font-bold text-white">Publish New Notice / Circular</h2>
-                <div><label class="text-xs text-slate-400">Category</label>
-                    <select name="tag" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1">
-                        <option>Circular</option><option>Admissions</option><option>Exams</option><option>Academics</option><option>Events</option>
-                    </select>
+                <div class="grid md:grid-cols-3 gap-3">
+                    <input type="text" name="title" required placeholder="Notice Title" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    <input type="text" name="category" required placeholder="Category (Circular / Exam)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    <input type="text" name="date" required placeholder="Date (e.g. 15 Dec 2026)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
                 </div>
-                <div><label class="text-xs text-slate-400">Headline *</label><input type="text" name="title" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
-                <div><label class="text-xs text-slate-400">Description / Details (Optional)</label><textarea name="details" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></textarea></div>
-                <div><label class="text-xs text-slate-400">Attach Circular PDF / Document (Optional)</label><input type="file" name="pdf_file" accept=".pdf,.doc,.docx,image/*" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 mt-1"></div>
-                <div><label class="text-xs text-slate-400">Attach External Link URL (Optional)</label><input type="url" name="link_url" placeholder="https://..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mt-1"></div>
-                <button type="submit" class="w-full bg-amber-500 text-slate-950 font-bold py-2.5 rounded-xl hover:bg-amber-400">Publish Notice</button>
+                <textarea name="summary" rows="2" required placeholder="Short summary..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"></textarea>
+                <div class="grid md:grid-cols-2 gap-3">
+                    <input type="file" name="notice_file" accept=".pdf,image/*" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-300">
+                    <input type="text" name="link_url" placeholder="Or External Link (Optional)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                </div>
+                <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2 rounded-xl hover:bg-amber-400">Publish Notice</button>
             </form>
-            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
-                <h2 class="text-lg font-bold text-white">Manage Active Notices</h2>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h3 class="text-base font-bold text-white">Manage Active Notices — Edit or Delete</h3>
                 {% for n in data.notices %}
-                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl flex justify-between items-start gap-4">
-                    <div>
-                        <span class="text-xs text-amber-400 font-bold">[{{ n.tag }}] {{ n.date }}</span>
-                        <div class="text-sm font-bold text-white mt-0.5">{{ n.title }}</div>
-                        <div class="text-xs text-slate-400 mt-1">{{ 'PDF Attached • ' if n.pdf_url else '' }}{{ 'Link Attached' if n.link_url else '' }}</div>
-                    </div>
-                    <a href="/admin/delete-notice/{{ loop.index0 }}" class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1.5 rounded-lg font-bold shrink-0">Delete</a>
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl space-y-2">
+                    <form method="POST" action="/admin/edit-notice/{{ loop.index0 }}" enctype="multipart/form-data" class="space-y-2">
+                        <div class="grid md:grid-cols-3 gap-2">
+                            <input type="text" name="title" value="{{ n.title }}" required class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white font-bold">
+                            <input type="text" name="category" value="{{ n.category }}" required class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-sky-300">
+                            <input type="text" name="date" value="{{ n.date }}" required class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-300">
+                        </div>
+                        <textarea name="summary" rows="2" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-200">{{ n.summary }}</textarea>
+                        <div class="grid md:grid-cols-12 gap-2 items-center">
+                            <input type="file" name="notice_file" accept=".pdf,image/*" class="md:col-span-5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-300">
+                            <input type="text" name="link_url" value="{{ n.link_url }}" class="md:col-span-5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-300">
+                            <button type="submit" class="md:col-span-2 text-xs bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 px-3 py-2 rounded-lg font-bold">Save</button>
+                        </div>
+                    </form>
+                    <form method="POST" action="/admin/delete-notice/{{ loop.index0 }}" class="pt-2 border-t border-slate-800/80 flex justify-end">
+                        <button type="submit" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 px-3 py-1 rounded-lg font-semibold">Delete</button>
+                    </form>
                 </div>
                 {% endfor %}
             </div>
         </div>
 
-        {% elif sec == 'achievements' %}
-        <div class="grid lg:grid-cols-12 gap-6">
-            <form method="POST" action="/admin/add-achievement" class="lg:col-span-5 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                {% elif sec == 'achievements' %}
+        <div class="space-y-6">
+            <form method="POST" action="/admin/add-achievement" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
                 <h2 class="text-lg font-bold text-white">Add Topper / Achievement</h2>
-                <input type="text" name="student" required placeholder="Student or Team Name" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                <input type="text" name="class_stream" required placeholder="Class & Stream (e.g. Class XII - Science)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                <input type="text" name="score" required placeholder="Percentage or Rank (e.g. 98.4%)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                <input type="text" name="title" required placeholder="Achievement Title" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                <input type="text" name="year" required placeholder="Session / Year (e.g. 2025-26)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                <button type="submit" class="w-full bg-sky-500 text-slate-950 font-bold py-2.5 rounded-xl hover:bg-sky-400">Add to Hall of Fame</button>
+                <div class="grid md:grid-cols-5 gap-3">
+                    <input type="text" name="student" required placeholder="Student Name" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    <input type="text" name="class_stream" required placeholder="Class & Stream" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    <input type="text" name="score" required placeholder="Percentage / Rank" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    <input type="text" name="title" required placeholder="Achievement Title" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    <input type="text" name="year" required placeholder="Session (2025-26)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                </div>
+                <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2 rounded-xl hover:bg-amber-400">Add Achievement</button>
             </form>
-            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
-                <h2 class="text-lg font-bold text-white">Manage Toppers &amp; Awards</h2>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h3 class="text-base font-bold text-white">Manage Toppers &amp; Awards — Edit or Delete</h3>
                 {% for item in data.achievements %}
-                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl flex justify-between items-center gap-4">
-                    <div>
-                        <div class="text-sm font-bold text-white">{{ item.student }} — <span class="text-sky-400">{{ item.score }}</span></div>
-                        <div class="text-xs text-slate-400">{{ item.class_stream }} • {{ item.title }} ({{ item.year }})</div>
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                    <form method="POST" action="/admin/edit-achievement/{{ loop.index0 }}" class="grid md:grid-cols-12 gap-2 items-center">
+                        <input type="text" name="student" value="{{ item.student }}" required class="md:col-span-3 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white font-bold">
+                        <input type="text" name="class_stream" value="{{ item.class_stream }}" required class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-200">
+                        <input type="text" name="score" value="{{ item.score }}" required class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-sky-400 font-semibold">
+                        <input type="text" name="title" value="{{ item.title }}" required class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-200">
+                        <input type="text" name="year" value="{{ item.year }}" required class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-300">
+                        <button type="submit" class="md:col-span-1 text-xs bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 px-2.5 py-2 rounded-lg font-bold">Save</button>
+                    </form>
+                    <div class="mt-2 pt-2 border-t border-slate-800/80 flex justify-end">
+                        <a href="/admin/delete-achievement/{{ loop.index0 }}" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 px-3 py-1 rounded-lg font-semibold">Delete</a>
                     </div>
-                    <a href="/admin/delete-achievement/{{ loop.index0 }}" class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1.5 rounded-lg font-bold">Delete</a>
                 </div>
                 {% endfor %}
             </div>
@@ -204,33 +223,36 @@
             <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400">Save Academics &amp; Facilities</button>
         </form>
 
-        {% elif sec == 'gallery' %}
-        <div class="grid lg:grid-cols-12 gap-6">
-            <form method="POST" action="/admin/add-photo" enctype="multipart/form-data" class="lg:col-span-5 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                {% elif sec == 'gallery' %}
+        <div class="space-y-6">
+            <form method="POST" action="/admin/add-photo" enctype="multipart/form-data" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
                 <h2 class="text-lg font-bold text-white">Upload School Photo</h2>
-                <input type="text" name="title" required placeholder="Photo Caption / Title" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                <input type="text" name="category" required placeholder="Category (e.g. Events, Sports, Labs)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-                <div>
-                    <label class="text-xs text-slate-400">Choose Image File *</label>
-                    <input type="file" name="photo_file" required accept="image/*" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 mt-1">
+                <div class="grid md:grid-cols-3 gap-3">
+                    <input type="text" name="title" required placeholder="Photo Caption / Title" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    <input type="text" name="category" required placeholder="Category (Events, Sports, Labs)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    <input type="file" name="photo_file" required accept="image/*" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-300">
                 </div>
-                <button type="submit" class="w-full bg-amber-500 text-slate-950 font-bold py-2.5 rounded-xl hover:bg-amber-400">Upload to Gallery</button>
+                <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2 rounded-xl hover:bg-amber-400">Upload Photo</button>
             </form>
-            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-                <h2 class="text-lg font-bold text-white mb-4">Manage Gallery Photos</h2>
-                <div class="grid sm:grid-cols-2 gap-4">
-                    {% for photo in data.gallery %}
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
-                        <img src="{{ photo.image_url }}" class="w-full h-36 object-cover">
-                        <div class="p-3 flex justify-between items-center">
-                            <span class="text-xs font-bold text-white truncate">{{ photo.title }}</span>
-                            <a href="/admin/delete-photo/{{ loop.index0 }}" class="text-xs text-rose-400 font-bold">Delete</a>
-                        </div>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                <h3 class="text-base font-bold text-white">Manage Gallery Photos — Edit or Delete</h3>
+                {% for photo in data.gallery %}
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                    <form method="POST" action="/admin/edit-photo/{{ loop.index0 }}" enctype="multipart/form-data" class="grid md:grid-cols-12 gap-2 items-center">
+                        <input type="text" name="title" value="{{ photo.title }}" required class="md:col-span-4 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white font-bold">
+                        <input type="text" name="category" value="{{ photo.category }}" required class="md:col-span-3 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-300">
+                        <input type="file" name="photo_file" accept="image/*" title="Change photo" class="md:col-span-4 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-300">
+                        <button type="submit" class="md:col-span-1 text-xs bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 px-2.5 py-2 rounded-lg font-bold">Save</button>
+                    </form>
+                    <div class="mt-2 pt-2 border-t border-slate-800/80 flex justify-between items-center">
+                        <a href="{{ photo.image_url }}" target="_blank" class="text-xs text-sky-400 underline">View Current Photo</a>
+                        <a href="/admin/delete-photo/{{ loop.index0 }}" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 px-3 py-1 rounded-lg font-semibold">Delete</a>
                     </div>
-                    {% endfor %}
                 </div>
+                {% endfor %}
             </div>
         </div>
+
                 {% elif sec == 'directory' %}
         <div class="space-y-6">
             <form method="POST" action="/admin/add-official" enctype="multipart/form-data" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
