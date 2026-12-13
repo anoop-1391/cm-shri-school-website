@@ -260,27 +260,43 @@
                 <button type="submit" class="bg-amber-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400">Add to Directory</button>
             </form>
 
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
-                <h3 class="text-base font-bold text-white">Current Officials ({{ data.directory|length }})</h3>
-                <div class="divide-y divide-slate-800">
+                        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+                <h3 class="text-base font-bold text-white">Current Officials ({{ data.directory|length }}) — Edit or Delete</h3>
+                <div class="space-y-3">
                     {% for item in data.directory %}
-                    <div class="py-3 flex flex-wrap justify-between items-center gap-3">
-                        <div class="flex items-center gap-3">
-                            {% if item.photo_url %}
-                                <img src="{{ item.photo_url }}" class="w-10 h-10 rounded-lg object-cover">
-                            {% endif %}
-                            <div>
-                                <div class="text-xs text-amber-400 font-semibold">{{ item.level }} • {{ item.designation }}</div>
-                                <div class="text-sm font-bold text-white">{{ item.name }}</div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                        <form method="POST" action="/admin/edit-official/{{ loop.index0 }}" enctype="multipart/form-data" class="grid md:grid-cols-12 gap-3 items-center">
+                            <div class="md:col-span-3">
+                                <select name="level" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
+                                    <option value="Union Ministry of Education (Govt. of India)" {% if item.level == 'Union Ministry of Education (Govt. of India)' %}selected{% endif %}>Union Ministry (GoI)</option>
+                                    <option value="Government of NCT of Delhi & DoE (HQ)" {% if item.level == 'Government of NCT of Delhi & DoE (HQ)' %}selected{% endif %}>Delhi Govt &amp; DoE HQ</option>
+                                    <option value="Regional, District & School Administration" {% if item.level == 'Regional, District & School Administration' %}selected{% endif %}>Regional / District / School</option>
+                                </select>
                             </div>
-                        </div>
-                        <form method="POST" action="/admin/delete-official/{{ loop.index0 }}">
-                            <button type="submit" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 px-3 py-1.5 rounded-lg font-semibold">Delete</button>
+                            <div class="md:col-span-3">
+                                <input type="text" name="designation" value="{{ item.designation }}" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-amber-300 font-semibold">
+                            </div>
+                            <div class="md:col-span-3">
+                                <input type="text" name="name" value="{{ item.name }}" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white font-bold">
+                            </div>
+                            <div class="md:col-span-2">
+                                <input type="file" name="photo_file" accept="image/*" title="Change photo" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-300">
+                            </div>
+                            <div class="md:col-span-1 flex gap-1.5 justify-end">
+                                <button type="submit" class="text-xs bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 px-3 py-2 rounded-lg font-bold">Save</button>
+                            </div>
                         </form>
+                        <div class="mt-2 pt-2 border-t border-slate-800/80 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">{% if item.photo_url %}✅ Photo uploaded{% else %}No photo uploaded{% endif %}</span>
+                            <form method="POST" action="/admin/delete-official/{{ loop.index0 }}">
+                                <button type="submit" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 px-3 py-1 rounded-lg font-semibold">Delete</button>
+                            </form>
+                        </div>
                     </div>
                     {% endfor %}
                 </div>
             </div>
+
         </div>
         {% endif %}
     </div>
