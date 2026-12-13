@@ -421,5 +421,84 @@ def edit_official(idx):
         save_data(data)
         flash("Official updated!")
     return redirect(url_for("admin", sec="directory"))
+    @app.route("/admin/edit-stat/<int:idx>", methods=["POST"])
+def edit_stat(idx):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin"))
+    data = load_data()
+    if 0 <= idx < len(data.get("stats", [])):
+        data["stats"][idx] = {
+            "label": request.form.get("label", "").strip(),
+            "value": request.form.get("value", "").strip(),
+            "detail": request.form.get("detail", "").strip()
+        }
+        save_data(data)
+        flash("Highlight updated!")
+    return redirect(url_for("admin", sec="stats"))
+
+@app.route("/admin/edit-notice/<int:idx>", methods=["POST"])
+def edit_notice(idx):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin"))
+    data = load_data()
+    if 0 <= idx < len(data.get("notices", [])):
+        file_url = upload_to_cloud(request.files.get("notice_file")) or request.form.get("link_url", "").strip() or data["notices"][idx].get("link_url", "")
+        data["notices"][idx] = {
+            "date": request.form.get("date", "").strip(),
+            "category": request.form.get("category", "").strip(),
+            "title": request.form.get("title", "").strip(),
+            "summary": request.form.get("summary", "").strip(),
+            "link_url": file_url
+        }
+        save_data(data)
+        flash("Notice updated!")
+    return redirect(url_for("admin", sec="notices"))
+
+@app.route("/admin/edit-achievement/<int:idx>", methods=["POST"])
+def edit_achievement(idx):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin"))
+    data = load_data()
+    if 0 <= idx < len(data.get("achievements", [])):
+        data["achievements"][idx] = {
+            "year": request.form.get("year", "").strip(),
+            "title": request.form.get("title", "").strip(),
+            "student_or_team": request.form.get("student_or_team", "").strip(),
+            "score_or_award": request.form.get("score_or_award", "").strip()
+        }
+        save_data(data)
+        flash("Achievement updated!")
+    return redirect(url_for("admin", sec="achievements"))
+
+@app.route("/admin/edit-academic/<int:idx>", methods=["POST"])
+def edit_academic(idx):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin"))
+    data = load_data()
+    if 0 <= idx < len(data.get("academics", [])):
+        data["academics"][idx] = {
+            "stream": request.form.get("stream", "").strip(),
+            "subjects": request.form.get("subjects", "").strip(),
+            "facility": request.form.get("facility", "").strip()
+        }
+        save_data(data)
+        flash("Academic stream updated!")
+    return redirect(url_for("admin", sec="academics"))
+
+@app.route("/admin/edit-photo/<int:idx>", methods=["POST"])
+def edit_photo(idx):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin"))
+    data = load_data()
+    if 0 <= idx < len(data.get("gallery", [])):
+        image_url = upload_to_cloud(request.files.get("photo_file"), resource_type="image") or data["gallery"][idx].get("image_url", "")
+        data["gallery"][idx] = {
+            "title": request.form.get("title", "").strip(),
+            "category": request.form.get("category", "").strip(),
+            "image_url": image_url
+        }
+        save_data(data)
+        flash("Photo updated!")
+    return redirect(url_for("admin", sec="gallery"))
 if __name__ == "__main__":
     app.run(debug=True)
