@@ -461,14 +461,16 @@ def edit_achievement(idx):
     data = load_data()
     if 0 <= idx < len(data.get("achievements", [])):
         data["achievements"][idx] = {
-            "year": request.form.get("year", "").strip(),
+            "student": request.form.get("student", "").strip(),
+            "class_stream": request.form.get("class_stream", "").strip(),
+            "score": request.form.get("score", "").strip(),
             "title": request.form.get("title", "").strip(),
-            "student_or_team": request.form.get("student_or_team", "").strip(),
-            "score_or_award": request.form.get("score_or_award", "").strip()
+            "year": request.form.get("year", "").strip()
         }
         save_data(data)
         flash("Achievement updated!")
     return redirect(url_for("admin", sec="achievements"))
+
 
 @app.route("/admin/edit-academic/<int:idx>", methods=["POST"])
 def edit_academic(idx):
