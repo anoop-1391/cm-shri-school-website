@@ -173,12 +173,17 @@
                         {% endif %}
                     </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
-                        {% if n.pdf_url %}
-                        <a href="{{ n.pdf_url }}" target="_blank" class="bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 text-xs font-bold px-4 py-2.5 rounded-xl">View / Download PDF</a>
-                        {% endif %}
-                        {% if n.link_url %}
-                        <a href="{{ n.link_url }}" target="_blank" class="bg-sky-500/20 border border-sky-500/40 text-sky-300 hover:bg-sky-500/30 text-xs font-bold px-4 py-2.5 rounded-xl">Open Link ↗</a>
-                        {% endif %}
+                                                        {% if n.pdf_url %}
+                                <a href="{{ n.pdf_url }}" target="_blank" class="bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 text-xs font-bold px-4 py-2.5 rounded-xl">View / Download PDF</a>
+                                {% endif %}
+                                {% if n.link_url %}
+                                    {% if 'cloudinary.com' in n.link_url or n.link_url.lower().endswith('.pdf') %}
+                                    <a href="{{ n.link_url }}" target="_blank" class="bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 text-xs font-bold px-4 py-2.5 rounded-xl">View / Download PDF</a>
+                                    {% else %}
+                                    <a href="{{ n.link_url }}" target="_blank" class="bg-sky-500/20 border border-sky-500/40 text-sky-300 hover:bg-sky-500/30 text-xs font-bold px-4 py-2.5 rounded-xl">Open Link ↗</a>
+                                    {% endif %}
+                                {% endif %}
+
                     </div>
                 </div>
                 {% endfor %}
