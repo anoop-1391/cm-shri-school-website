@@ -46,7 +46,8 @@
                     ('achievements', 'Toppers & Awards'),
                     ('academics', 'Academics & Facilities'),
                     ('gallery', 'Photo Gallery'),
-                ('directory', 'Directory')
+                ('directory', 'Directory'),
+                                ('portal', 'About This Portal')
                 ] %}
                 {% for key, label in tabs %}
                 <a href="?tab={{ key }}" class="px-3.5 py-2 rounded-lg transition {{ 'bg-amber-500 text-slate-950 font-bold' if active_tab == key else 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white' }}">
@@ -304,6 +305,71 @@
                 </div>
             </div>
             {% endfor %}
+        </div>
+                {% elif tab == 'portal' %}
+        <div class="space-y-8">
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 border border-slate-800 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full">Student Innovation Project</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-3">About This Digital School Portal</h2>
+                    <p class="text-slate-300 text-sm mt-2 max-w-2xl leading-relaxed">
+                        A full-stack, cloud-hosted web portal and Content Management System (CMS) built for <strong class="text-white">CM SHRI School, Punjabi Bagh (DoE ID: 1515010)</strong> to provide instant access to circulars, toppers, photo galleries, and administration directory.
+                    </p>
+                </div>
+                <div class="bg-slate-950/90 border border-amber-500/30 rounded-2xl p-4 shrink-0 w-full md:w-auto">
+                    <div class="text-xs text-slate-400">Designed &amp; Developed By</div>
+                    <div class="text-lg font-extrabold text-amber-400 mt-0.5">Anoop Kumar</div>
+                    <div class="text-xs text-slate-300 mt-0.5">Student of Class 8th (A/Y 2026–27)</div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-5">
+                <h3 class="text-xl font-bold text-white">🗓️ Project Development Timeline</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-amber-400">1. Website Planning</span>
+                            <span class="text-xs bg-amber-500/15 text-amber-300 px-2.5 py-1 rounded-full font-semibold">10 Dec 2026</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Explored Python Flask backend architecture, Tailwind CSS dark-mode UI design, and planned the complete school portal structure.</p>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-sky-400">2. Development Started</span>
+                            <span class="text-xs bg-sky-500/15 text-sky-300 px-2.5 py-1 rounded-full font-semibold">11 Dec 2026</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Built the core Python Flask routes, dynamic Jinja2 templates, password-protected admin login system, and initial cloud deployment.</p>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-purple-400">3. Live Launch &amp; Cloud Setup</span>
+                            <span class="text-xs bg-purple-500/15 text-purple-300 px-2.5 py-1 rounded-full font-semibold">13 Dec 2026</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Launched live on Render, integrated MongoDB Atlas permanent database, Cloudinary PDF/photo storage, UptimeRobot 24/7 monitoring, and Google Search Console indexing.</p>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-2xl">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-emerald-400">4. Creation Completed</span>
+                            <span class="text-xs bg-emerald-500/15 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">14 Dec 2026</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Completed full inline Edit &amp; Save CMS features across all 8 admin modules, smart PDF circular download buttons, and Google SEO meta tags.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-5">
+                <h3 class="text-xl font-bold text-white">⚙️ Technologies &amp; Cloud Tools Used</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><strong class="text-amber-400">Python (Flask):</strong> Backend routing, server logic &amp; admin session security.</div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><strong class="text-sky-400">HTML5 &amp; Jinja2:</strong> Page structure &amp; dynamic database rendering.</div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><strong class="text-teal-400">Tailwind CSS:</strong> Modern dark-mode UI &amp; mobile responsiveness.</div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><strong class="text-emerald-400">MongoDB Atlas:</strong> Cloud NoSQL database for permanent data storage.</div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><strong class="text-indigo-400">Cloudinary:</strong> Cloud storage for gallery photos &amp; PDF circulars.</div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><strong class="text-purple-400">GitHub &amp; Render:</strong> Version control, auto-deploy &amp; live cloud hosting.</div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><strong class="text-rose-400">UptimeRobot:</strong> 5-minute automated pings for 24/7 server uptime.</div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl"><strong class="text-amber-300">Google Search Console:</strong> Domain verification, SEO &amp; Google Search indexing.</div>
+                </div>
+            </div>
         </div>
         {% endif %}
 
